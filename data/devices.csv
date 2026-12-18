@@ -1,0 +1,8 @@
+device,order,lo,hi,notch,bits,out
+ASTRA,12,40,453,False,14,raw
+BalanceChampion,4,20,476,True,12,raw
+CyberQuack,8,20,450,True,12,raw
+MyoLink,8,26,433,False,10,env
+MyoTurtle,8,20,397,True,12,env_off
+Squishup,8,20,450,False,10,env_off
+TorreBluey,10,20,500,True,12,raw

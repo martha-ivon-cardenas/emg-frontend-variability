@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code or dataset, please cite it as below."
+title: "EMG front-end variability: paired dataset and physics-informed simulator"
+type: software
+authors:
+  - family-names: Vera-Tizatl
+    given-names: Adriana-Leticia
+    affiliation: "Tecnológico de Monterrey, Campus Monterrey"
+  - family-names: Cardenas
+    given-names: Martha-Ivon
+    affiliation: "IDEAI-UPC, Universitat Politècnica de Catalunya"
+    orcid: "https://orcid.org/0000-0001-7552-6021"
+license: MIT
+# doi: 10.5281/zenodo.XXXXXXX   <- fill in after the first Zenodo release
