@@ -1,0 +1,11 @@
+{
+  "title": "EMG front-end variability: paired dataset and physics-informed simulator",
+  "upload_type": "dataset",
+  "description": "Surface-EMG recordings of 17 healthy volunteers acquired with a commercial reference system (BIOPAC) and with seven independently designed low-cost EMG prototypes, plus code for a physics-informed front-end simulator and contraction-detection experiments.",
+  "creators": [
+    {"name": "Vera-Tizatl, Adriana-Leticia", "affiliation": "Tecnológico de Monterrey"},
+    {"name": "Cardenas, Martha-Ivon", "affiliation": "Universitat Politècnica de Catalunya", "orcid": "0000-0001-7552-6021"}
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["electromyography", "EMG", "low-cost hardware", "domain shift", "simulation", "rehabilitation"]
+}
