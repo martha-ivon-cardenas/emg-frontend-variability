@@ -1,5 +1,7 @@
 # EMG front-end variability: paired dataset and physics-informed simulator
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25372675.svg)](https://doi.org/10.5281/zenodo.25372675)
+
 Code and data for the paper
 
 > A.-L. Vera-Tizatl and M.-I. Cardenas, "Physics-Informed Simulation of EMG
@@ -64,4 +66,4 @@ All results are written to `results/` and use fixed seeds (deterministic on CPU)
 ## Licence
 
 Code: MIT (`LICENSE`). Data: CC BY 4.0 (`data/LICENSE`). Please cite the paper
-and the dataset DOI (see `CITATION.cff`) when using them.
+and the dataset DOI ([10.5281/zenodo.25372675](https://doi.org/10.5281/zenodo.25372675)) when using them.

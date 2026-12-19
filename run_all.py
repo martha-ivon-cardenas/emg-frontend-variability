@@ -73,7 +73,7 @@ def table_simulator(paired):
 
 def fig_taxonomy(paired):
     plt.rcParams.update({"font.family": "serif", "font.size": 7, "axes.linewidth": .5})
-    cases = [("S4", "(a) MyoLink: no relevant error", None),
+    cases = [("S4", "(a) MyoLink: close agreement", None),
              ("S2", "(b) BalanceChampion: noise floor", None),
              ("S7", "(c) MyoTurtle: DC offset", 55),
              ("S8", "(d) Squishup: contrast ceiling", None)]
@@ -98,14 +98,22 @@ def fig_taxonomy(paired):
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)
     ax = fig.add_subplot(gs[:, 2])
-    short = {"BalanceChampion": "BalanceCh."}
-    lab = [f"{short.get(d, d)} {s}" for s, d in zip(paired.subject, paired.device)]
-    y = np.arange(len(paired))[::-1]
-    ax.barh(y + .2, paired.biopac_db, .38, color="#1f4e79")
-    ax.barh(y - .2, paired.prototype_db, .38, color="#c0504d")
-    ax.set_yticks(y); ax.set_yticklabels(lab, fontsize=6.5)
-    ax.set_xlabel("Activation contrast (dB)")
-    ax.set_title("(e) Paired contrast", fontsize=7, loc="left")
+    ba = pd.read_csv(OUT / "table_bland_altman.csv")
+    cols = {"BalanceChampion": "#1f4e79", "MyoLink": "#4f9d69", "MyoTurtle": "#e8a33d", "Squishup": "#c0504d"}
+    for dev, g in ba.groupby("device"):
+        ax.scatter(g["mean"], g["diff"], s=9, color=cols[dev], label={"BalanceChampion": "BalanceCh."}.get(dev, dev),
+                   edgecolor="none", alpha=.9)
+    b, sd = ba["diff"].mean(), ba["diff"].std(ddof=1)
+    for v, ls in [(b, "-"), (b + 1.96 * sd, "--"), (b - 1.96 * sd, "--")]:
+        ax.axhline(v, color="#555555", lw=.6, ls=ls)
+    for v, t in [(b + 1.96 * sd, "+1.96 SD"), (b, "bias"), (b - 1.96 * sd, "$-$1.96 SD")]:
+        ax.text(1.355, v, t, fontsize=5.5, va="center", ha="left", color="#555555", clip_on=False)
+    ax.set_ylim(-0.75, 0.75)
+    ax.set_xlim(0.5, 1.35)
+    ax.set_xlabel("Mean relative intensity")
+    ax.set_ylabel("Prototype $-$ BIOPAC")
+    ax.set_title("(e) Contraction-level agreement", fontsize=7, loc="left")
+    ax.legend(fontsize=5.5, frameon=False, loc="upper center", bbox_to_anchor=(.5, -.13), ncol=2, handletextpad=.2, columnspacing=.8)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
     h, l = fig.axes[0].get_legend_handles_labels()
@@ -119,6 +127,7 @@ if __name__ == "__main__":
     ref = table_reference();   ref.round(2).to_csv(OUT / "table_reference.csv", index=False)
     paired = table_paired();   paired.round(2).to_csv(OUT / "table_paired.csv", index=False)
     simv = table_simulator(paired); simv.round(4).to_csv(OUT / "table_simulator.csv", index=False)
+    import bland_altman  # writes results/table_bland_altman.csv
     fig_taxonomy(paired)
     pd.set_option("display.width", 140)
     print(ref.round(1), "\n"); print(paired.round(1), "\n"); print(simv.round(3))
